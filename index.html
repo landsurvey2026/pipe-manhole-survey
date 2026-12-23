@@ -614,7 +614,7 @@ hr.sep{border:none;border-top:1px solid var(--border);margin:16px 0;}
 
 <script>
 document.addEventListener('DOMContentLoaded', function(){
-const APP_VERSION = 'v9.13 · 2026-09-16';
+const APP_VERSION = 'v9.14 · 2026-12-23';
 const STORAGE_KEY = 'seoul-sewer-manhole-data';
 function fmtCoord(v){
   const n = Number(v);
@@ -1824,7 +1824,6 @@ function stopSimulation(){
   updateSimButton();
 }
 
-
 /* ---------- Excel parsing ---------- */
 document.getElementById('clearAllManholesBtn').addEventListener('click', async ()=>{
   const cnt = state.order.length;
@@ -2238,7 +2237,7 @@ function renderList(){
 }
 
 /* ---------- render: center (map or table) — VWorld + Leaflet ---------- */
-const VWORLD_KEY = 'C4DA8041-6991-371D-9C2B-F8C2BCC78E5E';
+const VWORLD_KEY = '085629E1-A86D-4591-B2A8-B44E900B4866';
 // 중부원점(2010, GRS80) — 엑셀 X=남북(종거), Y=동서(횡거)
 proj4.defs('EPSG:5186','+proj=tmerc +lat_0=38 +lon_0=127 +k=1 +x_0=200000 +y_0=600000 +ellps=GRS80 +units=m +no_defs');
 
@@ -2761,7 +2760,7 @@ function initLeaflet(){
   });
 
   leafletMap.on('locationfound', (e)=>{
-    document.querySelectorAll('.gps-btn').forEach(b=>b.innerHTML='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"15\" height=\"15\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>');
+    document.querySelectorAll('.gps-btn').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>');
     if(meMarker) leafletMap.removeLayer(meMarker);
     if(meCircle) leafletMap.removeLayer(meCircle);
     meCircle = L.circle(e.latlng, {radius:e.accuracy, color:'#0B63CE', weight:1, fillColor:'#0B63CE', fillOpacity:0.08, interactive:false}).addTo(leafletMap);
@@ -2769,7 +2768,7 @@ function initLeaflet(){
     meMarker.bindTooltip('내 위치', {direction:'top', offset:[0,-8], permanent:true});
   });
   leafletMap.on('locationerror', (e)=>{
-    document.querySelectorAll('.gps-btn').forEach(b=>b.innerHTML='<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"15\" height=\"15\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>');
+    document.querySelectorAll('.gps-btn').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>');
     showToast('위치를 가져올 수 없습니다: ' + e.message);
   });
 
